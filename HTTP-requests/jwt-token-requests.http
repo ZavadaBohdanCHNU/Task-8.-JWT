@@ -1,0 +1,55 @@
+### Task 8 - JWT Token Requests
+
+### 1. Get JWT Token for Admin
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+###
+
+### 2. Get JWT Token for Manager
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "manager",
+  "password": "password"
+}
+
+###
+
+### 3. Get JWT Token for User
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "user",
+  "password": "password"
+}
+
+###
+
+### 4. Use JWT Token - Get All Items (replace YOUR_TOKEN_HERE with actual token from step 1)
+GET http://localhost:8081/api/items
+Authorization: Bearer YOUR_TOKEN_HERE
+
+###
+
+### 5. Use JWT Token - Create Item (Manager/Admin only)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwic3ViIjoiYWRtaW4iLCJpYXQiOjE3NjQ0NDYzMTksImV4cCI6MTc2NDQ0OTkxOX0.V6B2TC8oPenS5sH1Sh-hLcvJ4tx70BrfPSTjqezljgYBmDovdEVmnblQrYd8t23H
+
+{
+  "name": "Robert Plant",
+  "code": "Led Zeppelin",
+  "description": "vocal"
+}
+
+###
+
+

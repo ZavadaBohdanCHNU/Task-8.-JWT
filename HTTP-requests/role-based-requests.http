@@ -1,0 +1,85 @@
+### Task #6: Role-Based Access Control with Annotations
+
+### Testing @PreAuthorize annotations on controller methods
+
+### 1. GET All Items - USER role (SHOULD WORK - @PreAuthorize allows USER)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic dXNlcjpwYXNzd29yZA==
+
+### 2. GET All Items - MANAGER role (SHOULD WORK - @PreAuthorize allows MANAGER)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic bWFuYWdlcjpwYXNzd29yZA==
+
+### 3. GET All Items - ADMIN role (SHOULD WORK - @PreAuthorize allows ADMIN)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+
+### 4. Search by Name - USER role (SHOULD WORK - @PreAuthorize allows USER)
+GET http://localhost:8081/api/items/search?name=John
+Accept: application/json
+Authorization: Basic dXNlcjpwYXNzd29yZA==
+
+### 5. Create Item - USER role (SHOULD FAIL 403 - @PreAuthorize requires MANAGER/ADMIN)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic dXNlcjpwYXNzd29yZA==
+
+{
+  "name": "Ringo Starr",
+  "code": "Beatles",
+  "description": "drums, vocal"
+}
+
+### 6. Create Item - MANAGER role (SHOULD WORK - @PreAuthorize allows MANAGER)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic bWFuYWdlcjpwYXNzd29yZA==
+
+{
+  "name": "John Lennon",
+  "code": "Beatles",
+  "description": "rhythm guitar, vocal"
+}
+
+### 7. Create Item - ADMIN role (SHOULD WORK - @PreAuthorize allows ADMIN)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+
+{
+  "name": "Paul McCartney",
+  "code": "Beatles",
+  "description": "bass, vocal"
+}
+
+### 8. Update Item - USER role (SHOULD FAIL 403 - @PreAuthorize requires MANAGER/ADMIN)
+PUT http://localhost:8081/api/items/691604cd6a85a731bd34135f
+Content-Type: application/json
+Authorization: Basic dXNlcjpwYXNzd29yZA==
+
+{
+  "name": "Updated by User",
+  "code": "Beatles",
+  "description": "Should not work"
+}
+
+### 9. Update Item - MANAGER role (SHOULD WORK - @PreAuthorize allows MANAGER)
+PUT http://localhost:8081/api/items/691604cd6a85a731bd34135f
+Content-Type: application/json
+Authorization: Basic bWFuYWdlcjpwYXNzd29yZA==
+
+{
+  "name": "John Lennon - Manager Update",
+  "code": "Beatles",
+  "description": "rhythm guitar, vocal, updated by manager"
+}
+
+### 10. Delete Item - USER role (SHOULD FAIL 403 - @PreAuthorize requires MANAGER/ADMIN)
+DELETE http://localhost:8081/api/items/691604cd6a85a731bd34135f
+Authorization: Basic dXNlcjpwYXNzd29yZA==
+
+###
+

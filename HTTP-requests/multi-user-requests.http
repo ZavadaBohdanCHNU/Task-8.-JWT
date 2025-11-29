@@ -1,0 +1,73 @@
+### 1. GET All Users - ADMIN role (SHOULD WORK)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic admin:password
+
+### 2. GET All Users - MANAGER role (SHOULD WORK)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic manager:password
+
+### 3. GET All Users - USER role (SHOULD WORK)
+GET http://localhost:8081/api/items
+Accept: application/json
+Authorization: Basic user:password
+
+### 4. Search Users by Name - USER role (SHOULD WORK)
+GET http://localhost:8081/api/items/search?name=John Lennon
+Accept: application/json
+Authorization: Basic user:password
+
+### 5. Create User - ADMIN role (SHOULD WORK)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic admin:password
+
+{
+  "name": "John Lennon",
+  "code": "Beatles",
+  "description": "rhythm guitar, vocal, piano"
+}
+
+### 6. Create User - MANAGER role (SHOULD WORK)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic manager:password
+
+{
+  "name": "Paul McCartney",
+  "code": "Beatles",
+  "description": "bass, vocal"
+}
+
+### 7. Create User - USER role (SHOULD FAIL - 403 Forbidden)
+POST http://localhost:8081/api/items
+Content-Type: application/json
+Authorization: Basic user:password
+
+{
+  "name": "George Harrison",
+  "code": "Beatles",
+  "description": "lead guitar"
+}
+
+### 8. Update User - ADMIN role (SHOULD WORK - replace {id} with actual ID)
+PUT http://localhost:8081/api/items/691604cd6a85a731bd34135f
+Content-Type: application/json
+Authorization: Basic admin:password
+
+{
+  "name": "John Lennon Updated",
+  "code": "Beatles",
+  "description": "rhythm guitar, vocal, piano, songwriter"
+}
+
+### 9. Delete User - MANAGER role (SHOULD WORK - replace {id} with actual ID)
+DELETE http://localhost:8081/api/items/6916047b6a85a731bd34135e
+Authorization: Basic manager:password
+
+### 10. Delete User - USER role (SHOULD FAIL - 403 Forbidden - replace {id} with actual ID)
+DELETE http://localhost:8081/api/items/691604cd6a85a731bd34135f
+Authorization: Basic user:password
+
+###
